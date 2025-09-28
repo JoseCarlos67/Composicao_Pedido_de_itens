@@ -1,4 +1,42 @@
 package entities;
 
 public class OrderItem {
+    private byte quantity;
+    private Double price;
+
+    private Product product;
+
+    public OrderItem(byte quantity, Double price, Product product) {
+        this.quantity = quantity;
+        this.price = price;
+        this.product = product;
+    }
+
+    public byte getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(byte quantity) {
+        this.quantity = quantity;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public Double subTotal() {
+        return price * quantity;
+    }
 }
