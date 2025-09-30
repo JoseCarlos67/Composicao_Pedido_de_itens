@@ -2,25 +2,21 @@ package entities;
 
 import entities.enums.OrderStatus;
 
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class Order {
-    public static final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    public static final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    private LocalDate moment;
+    private LocalDateTime moment;
     private OrderStatus status;
 
     private Client client;
     private List<OrderItem> orderItems = new ArrayList<>();
 
-    public Order() {}
-
-    public Order(LocalDate moment, OrderStatus status, Client client) {
+    public Order(LocalDateTime moment, OrderStatus status, Client client) {
         this.moment = moment;
         this.status = status;
         this.client = client;
@@ -34,11 +30,11 @@ public class Order {
         this.client = client;
     }
 
-    public LocalDate getMoment() {
+    public LocalDateTime getMoment() {
         return moment;
     }
 
-    public void setMoment(LocalDate moment) {
+    public void setMoment(LocalDateTime moment) {
         this.moment = moment;
     }
 

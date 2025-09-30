@@ -7,20 +7,18 @@ import entities.Product;
 import entities.enums.OrderStatus;
 
 import java.io.ByteArrayInputStream;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws ParseException {
+    public static void main(String[] args) {
         Locale.setDefault(Locale.US);
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-        String fakeInputString = "jose\ncarlos@gmail.com\n10/02/2002\nPROCESSING\n1\nmouse\n10.00\n1";
+        String fakeInputString = "jose\ncarlos@gmail.com\n10/02/2002\nPROCESSING\n2\nTv\n1000.00\n1\nmouse\n40.00\n2";
         ByteArrayInputStream fakeInput = new ByteArrayInputStream(fakeInputString.getBytes());
         System.setIn(fakeInput);
 
@@ -31,13 +29,13 @@ public class Main {
         Order order = registerOrder(client, scanner);
 
         System.out.println();
-        System.out.println("ORDER SUMMARY:");
+        System.out.println("\nORDER SUMMARY:");
         System.out.println(order);
 
         scanner.close();
     }
 
-    private static Client registerClient(Scanner scanner, DateTimeFormatter dtf) throws ParseException {
+    private static Client registerClient(Scanner scanner, DateTimeFormatter dtf) {
         System.out.println("Enter client data:");
 
         System.out.print("Name: ");
@@ -49,8 +47,7 @@ public class Main {
         System.out.print("Birth date (DD/MM/YYYY): ");
         LocalDate birthDate = LocalDate.parse(scanner.next(), dtf);
 
-        Client client = new Client(name, email, birthDate);
-        return client;
+        return new Client(name, email, birthDate);
     }
 
     private static Order registerOrder(Client client, Scanner scanner) {
@@ -58,7 +55,7 @@ public class Main {
         System.out.print("Status: ");
         OrderStatus status = OrderStatus.valueOf(scanner.next());
 
-        Order order = new Order(LocalDate.now(), status, client);
+        Order order = new Order(LocalDateTime.now(), status, client);
 
         System.out.print("How many items to this order? ");
         int n = scanner.nextInt();
